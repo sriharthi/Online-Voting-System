@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<h2>Voting Results</h2>
+<canvas id="resultsChart" width="400" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('resultsChart');
+    const chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ results|map(attribute='name')|list|tojson }},
+            datasets: [{
+                label: 'Votes',
+                data: {{ results|map(attribute='votes')|list|tojson }},
+                backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+{% endblock %}
+

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Voter Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, Voter</h2>
+
+{% if voted %}
+<div class="alert alert-success">You have already voted.</div>
+{% else %}
+<div class="row">
+    {% for candidate in candidates %}
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ candidate.name }}</h5>
+                <a href="{{ url_for('vote', candidate_id=candidate.id) }}" class="btn btn-primary btn-sm">Vote</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+
